@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Turunan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Kalkulator Turunan</h1>
+            <p>Hitung turunan fungsi aljabar dengan mudah</p>
+        </header>
+
+        <!-- Form Input -->
+        <div class="card">
+            <h2>Masukkan Fungsi</h2>
+            
+            <!-- Contoh Format -->
+            <div class="info-box">
+                <strong>📌 Contoh format penulisan:</strong>
+                <ul>
+                    <li><code>3*x**2 + 2*x + 1</code> untuk 3x² + 2x + 1</li>
+                    <li><code>x**3 - 5*x + 7</code> untuk x³ - 5x + 7</li>
+                    <li><code>4*x**4 + 2*x**2</code> untuk 4x⁴ + 2x²</li>
+                </ul>
+                <p><em>Gunakan ** untuk pangkat dan * untuk perkalian</em></p>
+            </div>
+
+            <!-- Input Form -->
+            <form id="derivativeForm">
+                <div class="form-group">
+                    <label for="functionInput">f(x) =</label>
+                    <input 
+                        type="text" 
+                        id="functionInput" 
+                        placeholder="Contoh: 3*x**2 + 2*x + 1"
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn-primary">Hitung Turunan</button>
+            </form>
+        </div>
+
+        <!-- Hasil Perhitungan -->
+        <div id="resultSection" class="card result-card" style="display: none;">
+            <h2>Hasil Perhitungan</h2>
+            <div class="result-content">
+                <div class="result-item">
+                    <strong>Fungsi Asal:</strong>
+                    <div id="originalFunction" class="math-display"></div>
+                </div>
+                <div class="result-item">
+                    <strong>Turunan:</strong>
+                    <div id="derivativeResult" class="math-display result-highlight"></div>
+                </div>
+                <div id="stepSection" class="result-item" style="display: none;">
+                    <strong>Langkah Penyelesaian:</strong>
+                    <div id="steps" class="steps-display"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorSection" class="card error-card" style="display: none;">
+            <h3>⚠️ Terjadi Kesalahan</h3>
+            <p id="errorMessage"></p>
+        </div>
+
+        <!-- Riwayat Perhitungan -->
+        <div id="historySection" class="card" style="display: none;">
+            <h2>📜 Riwayat Perhitungan</h2>
+            <button id="clearHistory" class="btn-secondary">Hapus Riwayat</button>
+            <div id="historyList"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Dibuat untuk Mata Kuliah Matematika Dasar</p>
+        </footer>
+    </div>
+
+    <!-- Error Modal (seperti Error Windows) -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content error-modal-content">
+            <div class="modal-header">
+                <span class="modal-icon">⚠️</span>
+                <h3>Kesalahan</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modalErrorMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="closeErrorModal" class="btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
